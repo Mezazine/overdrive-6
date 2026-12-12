@@ -308,9 +308,9 @@
             <div data-i18n="stat_ini" class="text-[11px] text-slate-400 uppercase tracking-wider">Initiative</div>
             <div class="text-xl font-bold text-amber-400">9 + 1W6</div>
           </div>
-          <div class="bg-slate-900/80 border border-emerald-500/50 p-2.5 rounded-lg cursor-help transition-colors hover:border-emerald-400 shadow-[0_0_8px_rgba(0,255,102,0.15)]" title="Aktuelles Bar- und Credstick-Guthaben: 23.825 ¥ (3.825 ¥ Start + 20.000 ¥ Run-Honorar)">
+          <div class="bg-slate-900/80 border border-emerald-500/50 p-2.5 rounded-lg cursor-help transition-colors hover:border-emerald-400 shadow-[0_0_8px_rgba(0,255,102,0.15)]" title="Aktuelles Bar- und Credstick-Guthaben: 3.325 ¥ (3.825 ¥ Start + 20.000 ¥ Run-Honorar - 20.500 ¥ 2x Roto-Drohne Ersatz)">
             <div data-i18n="stat_nuyen" class="text-[11px] text-emerald-400 uppercase tracking-wider font-bold">Restgeld</div>
-            <div class="text-xl font-bold text-emerald-300">23.825 ¥</div>
+            <div class="text-xl font-bold text-emerald-300">3.325 ¥</div>
           </div>
           <div class="bg-slate-900/80 border border-amber-500/50 p-2.5 rounded-lg col-span-2 sm:col-span-1 shadow-[0_0_8px_rgba(255,183,0,0.2)] cursor-help hover:border-amber-400" title="Verfügbares Karma: 11 Karma (5 Start-Rest + 6 aus Runs verdient)">
             <div data-i18n="stat_karma" class="text-[11px] text-amber-400 uppercase tracking-wider font-bold">Karma</div>
@@ -3069,10 +3069,15 @@
                 <td>Erfolgreicher Einsatz / Run-Honorar</td>
                 <td class="text-right font-bold text-emerald-400">+20.000 ¥</td>
               </tr>
+              <tr class="bg-rose-950/40 border-t border-rose-500/50 text-white text-xs">
+                <td class="py-2.5 font-bold text-rose-300">Wiederbeschaffung: 2x Roto-Drohne (Odin 1 & 2)</td>
+                <td>2× MCT-Nissan Roto-Drohne inkl. Halterung, AK-97 Smart & je 250 Schuss Std-Muni (2 × 10.250 ¥)</td>
+                <td class="text-right font-bold text-rose-400">-20.500 ¥</td>
+              </tr>
               <tr class="bg-slate-900 border-t-2 border-emerald-400 text-white font-bold text-sm">
                 <td class="py-3 uppercase text-emerald-300">AKTUELLES BARVERMÖGEN (KONTO & CREDSTICKS)</td>
-                <td>Start-Rest (3.825 ¥) + Run-Einnahmen (+20.000 ¥)</td>
-                <td class="text-right text-emerald-400 text-base font-bold">23.825 ¥</td>
+                <td>Start-Rest (3.825 ¥) + Run-Einnahmen (+20.000 ¥) − Drohnen-Ersatz (-20.500 ¥)</td>
+                <td class="text-right text-emerald-400 text-base font-bold">3.325 ¥</td>
               </tr>
             </tbody>
           </table>
@@ -7204,7 +7209,7 @@
 
   <script src="./run_log.js?v=5"></script>
   <script src="./base_map.js?v=1"></script>
-  <script src="./party_manager.js?v=9"></script>
+  <script src="./party_manager.js?v=10"></script>
 </body>
 </html>
 

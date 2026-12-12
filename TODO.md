@@ -19,7 +19,7 @@ Offene Punkte für die Shadowrun-6-Kampagne (Hamburg 2080er) und das OVERDRIVE-6
     - `src/ui/sr6_character_sheet.html` (inkl. Vorteil *Vertrautes Terrain*, Hintergrund & Kassensturz)
     - `src/ui/run_log.js` (`seed_place_werft`)
 
-- [ ] **Zwei MCT-Nissan Roto-Drohnen (Odin 1 & Odin 2) ersetzen & Nuyen abziehen**
+- [x] **Zwei MCT-Nissan Roto-Drohnen (Odin 1 & Odin 2) ersetzen & Nuyen abziehen**
   - **Stückpreis (inkl. 250 Schuss Standard-Munition):** **10.250 ¥**
     - Chassis (MCT-Nissan Roto-Drohne): `5.000 ¥`
     - Standard-Waffenhalterung (250-Schuss-Gurt): `2.500 ¥`

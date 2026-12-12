@@ -31,7 +31,7 @@
         archetype: 'Rigger & Fahrzeug-/Schiffsmechaniker',
         sin: 'Tim Struck (St. 4)',
         lifestyle: 'Mittelschicht (5.000 ¥)',
-        nuyen: 23825,
+        nuyen: 3325,
         karma: '11 / 56',
         essence: 4.06
       },

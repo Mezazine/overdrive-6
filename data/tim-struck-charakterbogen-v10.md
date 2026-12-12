@@ -201,7 +201,8 @@
 | **Gesamtausgaben** | *Summe aller gekauften Gegenstaende* | **446.175 Nuyen** |
 | **Start-Restgeld** | Restbudget nach Generierung auf Credsticks | 3.825 Nuyen |
 | **Run 1: Belohnung** | Erfolgreicher Hafeneinsatz / Run-Honorar | +20.000 Nuyen |
-| **AKTUELLES BARVERMÖGEN** | **Konto & Credsticks Gesamt** | **23.825 Nuyen** |
+| **Wiederbeschaffung Drohnen** | 2x MCT-Nissan Roto-Drohne (Odin 1 & 2) inkl. Waffenhalterung, AK-97 Smart & je 250 Schuss Std-Muni (2 × 10.250 ¥) | -20.500 Nuyen |
+| **AKTUELLES BARVERMÖGEN** | **Konto & Credsticks Gesamt** | **3.325 Nuyen** |
 
 ---
 

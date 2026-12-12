@@ -69,7 +69,18 @@
       "starting": 450000,
       "spent": 446175,
       "earned_from_runs": 20000,
-      "remaining": 23825
+      "spent_in_play": 20500,
+      "remaining": 3325,
+      "in_play_ledger": [
+        {
+          "label": "Run 1: Belohnung (Hafen Hamburg / Skrapland)",
+          "amount": 20000
+        },
+        {
+          "label": "Wiederbeschaffung: 2x MCT-Nissan Roto-Drohne (Odin 1 & 2) inkl. Halterung, AK-97 Smart & je 250 Std-Muni",
+          "amount": -20500
+        }
+      ]
     }
   },
   "attributes": {
