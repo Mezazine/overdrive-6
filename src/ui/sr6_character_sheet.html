@@ -1286,7 +1286,7 @@
             <span class="lang-en">Click = Copy Roll20 Command</span>
           </span>
         </h3>
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 font-mono-sr text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 font-mono-sr text-sm">
           <div class="bg-slate-900/60 border border-slate-800 p-3.5 rounded-lg roll-btn" onclick="rollCharDefense()" title="Klick: Roll20 Ausweichprobe / Dodge Test">
             <div class="flex justify-between items-center text-slate-400 text-xs">
               <span><span class="lang-de">Ausweichen (Fleisch)</span><span class="lang-en">Dodge (Meat)</span></span>
@@ -1330,6 +1330,18 @@
             </div>
             <div class="text-xl font-bold text-rose-400 mt-1" id="char-hot-ini-display">10 + 3W6</div>
             <div class="text-slate-500 text-[10px] mt-0.5"><span class="lang-de">DV 6 + INT 4 (1H, 4N)</span><span class="lang-en">DP 6 + INT 4 (1M, 4m)</span></div>
+          </div>
+
+          <div class="bg-slate-900/60 border border-amber-500/40 p-3.5 rounded-lg" title="SR6 GRW: Unabhängig agierende Drohnen haben Pilot × 2 + 3W6 (1 Haupthandlung, 4 Nebenhandlungen, kein Wundabzug)">
+            <div class="flex justify-between items-center text-amber-300 text-xs">
+              <span><span class="lang-de">Drohne (Autonom)</span><span class="lang-en">Drone (Auto)</span></span>
+              <span class="text-amber-400">⚡</span>
+            </div>
+            <div class="text-lg font-bold text-amber-300 mt-1">Pilot×2 + 3W6</div>
+            <div class="flex items-center gap-1.5 mt-1.5">
+              <button type="button" onclick="rollDroneInitiative('drone_roto_1')" class="roll-btn px-1.5 py-0.5 rounded bg-amber-950/70 border border-amber-500/50 hover:border-amber-400 text-amber-200 text-[10px] font-bold" title="Odin 1/2 &amp; Crawler 1/2 (Pilot 3): 6 + 3W6 (1H, 4N)">P3: 6+3W6 🎲</button>
+              <button type="button" onclick="rollDroneInitiative('drone_dobermann_1')" class="roll-btn px-1.5 py-0.5 rounded bg-amber-950/70 border border-amber-500/50 hover:border-amber-400 text-amber-200 text-[10px] font-bold" title="Fenris 1/2, Wasp 1/2 &amp; Eye 1/2 (Pilot 2): 4 + 3W6 (1H, 4N)">P2: 4+3W6 🎲</button>
+            </div>
           </div>
         </div>
       </div>
@@ -5326,6 +5338,12 @@
                 <span>🛡️ ${d.body} ${isEn ? 'D' : 'W'}</span> 🎲
               </button>
             </div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-amber-400/90 text-[10px]">${isEn ? 'Auto Init:' : 'Auto-Init:'}</span>
+              <button type="button" onclick="rollDroneInitiative('${d.id}')" class="roll-btn px-1.5 py-0.5 rounded bg-amber-950/60 border border-amber-500/50 hover:border-amber-400 text-amber-300 font-bold text-[10px] flex items-center gap-1" title="${isEn ? `Autonomous Drone Initiative: Pilot ${d.pilot} × 2 + 3D6 (1 Major, 4 Minor · SR6 CRB)` : `Autonome Drohnen-Initiative: Pilot ${d.pilot} × 2 + 3W6 (1H, 4N · SR6 GRW)`}">
+                <span>⚡ ${d.pilot * 2}+3${isEn ? 'D6' : 'W6'}</span> 🎲
+              </button>
+            </div>
           </div>
         `;
 
@@ -5680,13 +5698,17 @@
       const drone = droneFleet.find(d => d.id === droneId);
       if (!drone) return;
       const isEn = (currentLang === 'en');
+      if (drone.damageTaken >= drone.boxes) {
+        showRollToast('/roll 0d6', `${drone.callsign} [${isEn ? 'DESTROYED' : 'ZERSTÖRT'}]`, isEn ? 'Drone is destroyed and inoperable!' : 'Drohne ist zerstört und nicht einsatzbereit!');
+        return;
+      }
       const iniScore = drone.pilot * 2;
-      const actDesc = isEn ? '(1M, 2m)' : '(1H, 2N)';
+      const actDesc = isEn ? '(1M, 4m)' : '(1H, 4N)';
       const title = isEn ? 'Autonomous Drone Initiative' : 'Autonome Drohnen-Initiative';
-      const cmd = `/roll 1d6+${iniScore} # [${drone.callsign}] - ${title} ${actDesc}`;
+      const cmd = `/roll 3d6+${iniScore} # [${drone.callsign}] - ${title} ${actDesc}`;
       const detail = isEn 
-        ? `Pilot ${drone.pilot} × 2 = ${iniScore} + 1D6 (1 Major, 2 Minor Actions)` 
-        : `Pilot ${drone.pilot} × 2 = ${iniScore} + 1W6 (1 Haupt-, 2 Nebenhandlungen)`;
+        ? `Pilot ${drone.pilot} × 2 = ${iniScore} + 3D6 (1 Major, 4 Minor Actions · SR6 CRB)` 
+        : `Pilot ${drone.pilot} × 2 = ${iniScore} + 3W6 (1 Haupt-, 4 Nebenhandlungen · SR6 GRW)`;
       copyRoll20(cmd, `${drone.callsign} - ${isEn ? 'Autonomous Initiative' : 'Autonome Initiative'}`, detail);
     }
 
@@ -6318,10 +6340,10 @@
                   <div class="text-sm">${d.basePercPool} ${isEn ? 'D' : 'W'} 🎲</div>
                   <div class="text-[9px] text-slate-400">Sensor ${d.sensor} + Clear 5</div>
                 </button>
-                <button type="button" onclick="rollDroneInitiative('${d.id}')" class="roll-btn p-2 rounded bg-amber-950/40 border border-amber-500/50 text-amber-300 font-bold text-center hover:border-amber-400">
-                  <div class="text-[9px] text-amber-400/80 uppercase">${isEn ? 'Drone Initiative' : 'Drohnen-Initiative'}</div>
-                  <div class="text-sm">${d.pilot * 2} + 1${isEn ? 'D6' : 'W6'} 🎲</div>
-                  <div class="text-[9px] text-slate-400">${isEn ? '1 Major, 2 Minor' : '1H, 2N'}</div>
+                <button type="button" onclick="rollDroneInitiative('${d.id}')" class="roll-btn p-2 rounded bg-amber-950/40 border border-amber-500/50 text-amber-300 font-bold text-center hover:border-amber-400" title="${isEn ? `SR6 CRB: Pilot ${d.pilot} × 2 + 3D6 (no wound penalty)` : `SR6 GRW: Pilot ${d.pilot} × 2 + 3W6 (kein Wundabzug)`}">
+                  <div class="text-[9px] text-amber-400/80 uppercase">${isEn ? 'Drone Initiative (Auto)' : 'Drohnen-Init (Autonom)'}</div>
+                  <div class="text-sm">${d.pilot * 2} + 3${isEn ? 'D6' : 'W6'} 🎲</div>
+                  <div class="text-[9px] text-slate-400">${isEn ? `Pilot ${d.pilot}×2 · 1M, 4m` : `Pilot ${d.pilot}×2 · 1H, 4N`}</div>
                 </button>
                 <button type="button" onclick="rollDroneAction('${d.id}', 'soak')" class="roll-btn p-2 rounded bg-slate-900 border border-slate-700 text-slate-200 font-bold text-center hover:border-cyan-400">
                   <div class="text-[9px] text-cyan-400/80 uppercase">${isEn ? 'Drone Soak' : 'Drohnen-Widerstand'}</div>
