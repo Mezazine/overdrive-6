@@ -5,8 +5,11 @@
   'use strict';
 
   const LOG_STORAGE_KEY = 'overdrive6_run_log_v1';
-  const LOG_APPLIED_SEEDS_KEY = 'overdrive6_run_log_seeds_v1';
-  const LEGACY_SEED_IDS = ['seed_run_1', 'seed_npc_viktor', 'seed_npc_maya', 'seed_npc_snow', 'seed_place_werft'];
+  const REMOVED_SEED_IDS = new Set([
+    'seed_todo_werkstatt_map',
+    'seed_todo_basis_ort',
+    'seed_todo_roto_ersatz'
+  ]);
 
   const CATEGORIES = {
     run:   { label: 'Runs',                 icon: '⚡', color: 'amber',   badge: 'bg-amber-950/80 border-amber-500/50 text-amber-300' },
@@ -72,39 +75,6 @@
         tags: ['hamburg', 'basis', 'buckshot'],
         reward: '',
         body: 'Kfz- & Bootswerft in Hamburg-Skrapland.\n- Sicherer Liegeplatz & Werkstatt für Drohnen, GMC Bulldog und Boote\n- Mittelschicht-Basis (5.000 ¥/Monat)'
-      },
-      {
-        id: 'seed_todo_werkstatt_map',
-        category: 'quest',
-        title: 'To-Do: Karte von der Werkstatt / Basis erstellen',
-        date: '2082-11-23',
-        status: 'Offen / To-Do',
-        pinned: false,
-        tags: ['todo', 'basis', 'werkstatt', 'buckshot'],
-        reward: '',
-        body: "Grundriss / taktische Karte für Tim's Rig Services erstellen.\n- Werkstatthalle, Drohnenbucht & Werkbank\n- Stellplatz für GMC Bulldog & Suzuki Mirage\n- Wasserzugang / Liegeplatz für Otter & Lamprey\n- Munitionsdepot, Wohnbereich & Sicherheitsperimeter"
-      },
-      {
-        id: 'seed_todo_basis_ort',
-        category: 'quest',
-        title: 'To-Do: Ort der Basis festlegen (Hafen / Altona)',
-        date: '2082-11-23',
-        status: 'Offen / To-Do',
-        pinned: false,
-        tags: ['todo', 'basis', 'hamburg', 'hafen', 'altona'],
-        reward: '',
-        body: 'Konkreten Standort der Werkstatt/Basis im Bereich Hamburger Hafen / Altona festlegen (bisher Platzhalter Skrapland).\n- Passend zur Anbindung an Kutter-Jan (Hamburg-Altona / Hafen)\n- Danach Charakterbogen, JSON, HTML und Run Log angleichen'
-      },
-      {
-        id: 'seed_todo_roto_ersatz',
-        category: 'quest',
-        title: 'To-Do: 2× Roto-Drohnen (Odin 1 & 2) ersetzen',
-        date: '2082-11-23',
-        status: 'Offen / To-Do',
-        pinned: false,
-        tags: ['todo', 'drohnen', 'nuyen', 'buckshot'],
-        reward: '-20.500 ¥ · Rest: 3.325 ¥',
-        body: 'Zwei MCT-Nissan Roto-Drohnen nach Verlust ersetzen und Nuyen abziehen.\n- Stückpreis: 10.250 ¥ (Chassis 5.000 ¥ + Standard-Waffenhalterung 2.500 ¥ + AK-97 Smart 1.500 ¥ + 250 Schuss Std-Muni 1.250 ¥)\n- Gesamtkosten: 20.500 ¥ (Guthaben Tim: 23.825 ¥ -> 3.325 ¥)\n- Im Charakterbogen, JSON, Party-Manager und HUD verbuchen'
       }
     ];
   }
@@ -119,29 +89,16 @@
   };
 
   function loadLog() {
-    const starters = getStarterEntries();
     try {
       const raw = localStorage.getItem(LOG_STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) {
-          logEntries = parsed.map(e => e.category === 'char' ? { ...e, category: 'quest' } : e);
-          const appliedRaw = localStorage.getItem(LOG_APPLIED_SEEDS_KEY);
-          const applied = appliedRaw ? JSON.parse(appliedRaw) : [...LEGACY_SEED_IDS];
-          const appliedSet = new Set(Array.isArray(applied) ? applied : LEGACY_SEED_IDS);
-          const existingIds = new Set(logEntries.map(e => e.id));
-          let changed = !appliedRaw;
-          starters.forEach(seed => {
-            if (!appliedSet.has(seed.id)) {
-              if (!existingIds.has(seed.id)) {
-                logEntries.push(seed);
-              }
-              appliedSet.add(seed.id);
-              changed = true;
-            }
-          });
-          if (changed) {
-            localStorage.setItem(LOG_APPLIED_SEEDS_KEY, JSON.stringify([...appliedSet]));
+          const cleaned = parsed
+            .filter(e => !REMOVED_SEED_IDS.has(e.id))
+            .map(e => e.category === 'char' ? { ...e, category: 'quest' } : e);
+          logEntries = cleaned;
+          if (cleaned.length !== parsed.length) {
             saveLog();
           }
           return;
@@ -150,12 +107,7 @@
     } catch (e) {
       console.warn('RunLog load failed:', e);
     }
-    logEntries = starters;
-    try {
-      localStorage.setItem(LOG_APPLIED_SEEDS_KEY, JSON.stringify(starters.map(s => s.id)));
-    } catch (e) {
-      console.warn('RunLog seed marker save failed:', e);
-    }
+    logEntries = getStarterEntries();
     saveLog();
   }
 

@@ -1,7 +1,6 @@
 # OVERDRIVE-6 // To-Do-Liste
 
-Offene Punkte für die Shadowrun-6-Kampagne (Hamburg 2080er) und das OVERDRIVE-6 Dashboard.  
-Die Einträge sind außerdem im In-App **Run Log** (`#log` → **🎯 Offene Fäden / Ziele**) hinterlegt.
+Offene Punkte für die Shadowrun-6-Kampagne (Hamburg 2080er) und das OVERDRIVE-6 Dashboard (nur lokale To-Do-Liste).
 
 ---
 
