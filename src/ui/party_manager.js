@@ -353,20 +353,23 @@
     const modEl = document.getElementById('view-modular-char');
     const gmEl = document.getElementById('view-gm-overview');
     const logEl = document.getElementById('view-run-log');
+    const baseEl = document.getElementById('view-base-map');
 
     if (buckEl) buckEl.classList.toggle('hidden', viewId !== 'buck');
     if (modEl) modEl.classList.toggle('hidden', viewId !== 'gunnar');
     if (gmEl) gmEl.classList.toggle('hidden', viewId !== 'gm');
     if (logEl) logEl.classList.toggle('hidden', viewId !== 'log');
+    if (baseEl) baseEl.classList.toggle('hidden', viewId !== 'base');
 
     // Highlight active button in global bar
     document.querySelectorAll('.party-switch-btn').forEach(btn => {
       const isActive = btn.dataset.view === viewId;
-      btn.classList.remove('active-gm', 'active-buck', 'active-gunnar', 'active-log');
+      btn.classList.remove('active-gm', 'active-buck', 'active-gunnar', 'active-log', 'active-base');
       if (isActive) {
         if (viewId === 'gm') btn.classList.add('active-gm');
         else if (viewId === 'gunnar') btn.classList.add('active-gunnar');
         else if (viewId === 'log') btn.classList.add('active-log');
+        else if (viewId === 'base') btn.classList.add('active-base');
         else btn.classList.add('active-buck');
       }
     });
@@ -377,6 +380,8 @@
       renderGunnarSheet();
     } else if (viewId === 'log' && typeof window.renderRunLog === 'function') {
       window.renderRunLog();
+    } else if (viewId === 'base' && typeof window.renderBaseMap === 'function') {
+      window.renderBaseMap();
     }
   }
 
@@ -1657,12 +1662,14 @@
     let savedView = 'buck';
     if (hash === 'grip') {
       savedView = 'gunnar';
+    } else if (hash === 'base' || hash === 'basis' || hash === 'karte' || hash === 'map') {
+      savedView = 'base';
     } else if (hash === 'gm' || hash === 'buck' || hash === 'gunnar' || hash === 'log') {
       savedView = hash;
     } else {
       try {
         const v = localStorage.getItem(ACTIVE_VIEW_KEY);
-        if (v === 'gm' || v === 'buck' || v === 'gunnar' || v === 'log') savedView = v;
+        if (v === 'gm' || v === 'buck' || v === 'gunnar' || v === 'log' || v === 'base') savedView = v;
       } catch (e) {}
     }
     switchGlobalView(savedView);

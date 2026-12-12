@@ -182,6 +182,12 @@
       color: #e9d5ff !important;
       box-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
     }
+    .party-switch-btn.active-base {
+      border-color: #34d399 !important;
+      background-color: rgba(2, 44, 34, 0.85) !important;
+      color: #a7f3d0 !important;
+      box-shadow: 0 0 12px rgba(16, 185, 129, 0.35);
+    }
   </style>
 </head>
 <body class="min-h-screen p-4 md:p-8 antialiased selection:bg-cyan-500 selection:text-black lang-de">
@@ -203,6 +209,9 @@
         <button type="button" data-view="log" onclick="switchGlobalView('log')" class="party-switch-btn px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/70 text-slate-400 hover:text-white font-bold transition flex items-center gap-1.5">
           <span>📓</span> <span>RUN LOG</span>
         </button>
+        <button type="button" data-view="base" onclick="switchGlobalView('base')" class="party-switch-btn px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/70 text-slate-400 hover:text-white font-bold transition flex items-center gap-1.5">
+          <span>🗺️</span> <span>BASIS-KARTE</span>
+        </button>
         <button type="button" data-view="buck" onclick="switchGlobalView('buck')" class="party-switch-btn px-3.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900/70 text-slate-400 hover:text-white font-bold transition flex items-center gap-1.5">
           <span>⚡</span> <span>BUCKSHOT</span> <span class="text-[10px] opacity-75">Rigger</span>
         </button>
@@ -217,6 +226,9 @@
 
     <!-- RUN LOG / CAMPAIGN DOSSIER CONTAINER -->
     <div id="view-run-log" class="hidden space-y-6"></div>
+
+    <!-- INTERACTIVE BASE BLUEPRINT CONTAINER -->
+    <div id="view-base-map" class="hidden space-y-6"></div>
 
     <!-- MODULAR ARCHETYPE CHARACTER SHEET CONTAINER (GUNNAR & FUTURE CHARS) -->
     <div id="view-modular-char" class="hidden space-y-6"></div>
@@ -7190,8 +7202,9 @@
     </div>
   </div>
 
-  <script src="./run_log.js?v=3"></script>
-  <script src="./party_manager.js?v=8"></script>
+  <script src="./run_log.js?v=4"></script>
+  <script src="./base_map.js?v=1"></script>
+  <script src="./party_manager.js?v=9"></script>
 </body>
 </html>
 
